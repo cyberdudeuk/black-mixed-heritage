@@ -31,6 +31,8 @@ jobs:
         run: python3 tests/test_event_intake.py
       - name: The controls guard and controls audit fail on every kind of weakening they exist to stop
         run: python3 tests/test_controls_guard.py
+      - name: Every required check starts on every pull request (D-REQ-01)
+        run: python3 tests/check_required_runs.py --self-test && python3 tests/check_required_runs.py
       - name: Workflows are valid (actionlint, with shellcheck on every script)
         run: |
           python3 -m pip install --quiet --user --break-system-packages actionlint-py==1.7.12.25 shellcheck-py==0.11.0.1
