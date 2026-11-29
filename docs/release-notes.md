@@ -6,6 +6,12 @@ Repository: https://github.com/cyberdudeuk/black-mixed-heritage. Current version
 
 ## Unreleased (15 November 2026): linters, and a source summary that was being dropped
 
+- **Defect D-REQ-01: documentation-only pull requests could never merge.** The two CodeQL analyse jobs are required
+  checks, but `codeql.yml` ran on pull requests only when code changed, so a pull request that changed only
+  documentation (#41) waited for ever on checks that never started. CodeQL now runs on every pull request (push to
+  `main` keeps its filter). `tests/check_required_runs.py` fails if any required check's workflow can skip a pull
+  request, with self-tests for a paths filter, paths-ignore, a push-only workflow and a check no job reports.
+
 - **Fewer stops for the owner (ADR 0011).** The controls guard no longer asks for the `controls-approved` label when a
   pull request only edits the shell commands of a read-only, non-required workflow such as the monthly link check.
   Everything that could weaken the controls still needs it; `tests/test_controls_guard.py` adds seven refusal cases that
