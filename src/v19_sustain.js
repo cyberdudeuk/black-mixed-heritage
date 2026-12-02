@@ -39,7 +39,7 @@ function renderSustain(){const host=$("#suRoles");if(!host)return;
   $("#suAlign").innerHTML=tbl("How the hub works with existing communities and networks",SU_ALIGN,["Partner","What we do together","Their role and ours"])+`<p class="muted">The hub supports networks' own programmes; it does not replace them. Networks keep ownership of their events and decide what to share.</p>`}
 /* ---- expressions of interest (private to the hub owner) ---- */
 const EOI={db:null,uid:null,mine:null};
-async function initEOI(){let db=null,user=null,uid=null;try{db=await claude.use("db");user=await claude.use("user");uid=user?await user.id():null}catch(e){}
+async function initEOI(){let db=null,user,uid=null;try{db=await claude.use("db");user=await claude.use("user");uid=user?await user.id():null}catch(e){}
   EOI.db=db&&uid?db:null;EOI.uid=uid;if(EOI.db){try{const d=await db.doc("eoi/"+uid).get();if(d.exists)EOI.mine=d.data()}catch(e){}}renderEOIState();window.__eoi={shared:!!EOI.db}}
 function renderEOIState(){const s=$("#eoiState");if(!s)return;s.innerHTML=EOI.mine?`${icon("check")} Thank you. Your expression of interest was saved on ${esc(EOI.mine.when||"")}. You can update or withdraw it at any time.`:EOI.db?"":`${icon("info")} Saving is only available when this hub is opened inside Claude. You can still copy your answers to send them to the hub owner.`;$("#eoiWithdraw").hidden=!EOI.mine;
   if(EOI.mine){$$("#eoiForm [name=role]").forEach(c=>c.checked=(EOI.mine.roles||[]).includes(c.value));$$("#eoiForm [name=month]").forEach(c=>c.checked=(EOI.mine.months||[]).includes(c.value));$$("#eoiForm [name=skill]").forEach(c=>c.checked=(EOI.mine.skills||[]).includes(c.value));["level","nation","networks","note"].forEach(k=>{const el=$("#eoi-"+k);if(el&&EOI.mine[k]!==undefined)el.value=EOI.mine[k]})}}
@@ -54,7 +54,7 @@ async function withdrawEOI(){if(!EOI.db||!EOI.mine)return;try{await EOI.db.doc("
 const IDEABOX={db:null,uid:null,all:[],mine:[],votes:{},myVotes:[],owner:false,unsub:null,unsubV:null};
 const IDEA_KINDS={idea:["Idea or suggestion","bulb"],wish:["Feature wish","star"],bug:["Bug or problem","flag"],correction:["Correction to content","edit"],a11y:["Accessibility barrier","eye"]};
 const IDEA_STATUS={new:"New",accepted:"Accepted",planned:"Planned",done:"Done",declined:"Declined"};
-async function initIdeas(){let db=null,user=null,uid=null;try{db=await claude.use("db");user=await claude.use("user");uid=user?await user.id():null;IDEABOX.owner=user?!!(await user.isOwner()):false}catch(e){}
+async function initIdeas(){let db=null,user,uid=null;try{db=await claude.use("db");user=await claude.use("user");uid=user?await user.id():null;IDEABOX.owner=user?!!(await user.isOwner()):false}catch(e){}
   if(!db||!uid){try{IDEABOX.mine=store.get("ideas",[])}catch(e){}IDEABOX.all=IDEABOX.mine.map(x=>({...x,by:"me"}));renderIdeaBox();window.__ideas={shared:false};return}
   IDEABOX.db=db;IDEABOX.uid=uid;
   IDEABOX.unsub=db.collection("ideas").onSnapshot(s=>{const all=[];s.docs.forEach(d=>{const x=d.data()||{};(Array.isArray(x.items)?x.items:[]).forEach(it=>{const n=normIdea(it);if(n)all.push({...n,by:d.id})})});IDEABOX.all=all;IDEABOX.mine=(all.filter(i=>i.by===uid));renderIdeaBox()},()=>{});

@@ -7199,7 +7199,7 @@ function kgBuild2(){ /* D-071: a failed build no longer leaves the graph half-bu
   VIEWS.forEach(([id,n])=>{kgAdd("page:"+id,n,"page",{href:"#"+id});kgLink("theme:hoc","page:"+id,"page of")});
   const cat=(id,l)=>kgAdd("cat:"+id,l,"category");
   DATASETS.forEach(d=>{let arr=[];try{arr=d.arr()}catch(e){}const dn=kgAdd("ds:"+d.k,d.n,"category",{href:"#"+d.view});kgLink("page:"+d.view,dn,"holds");
-    arr.forEach((x,i)=>{let id;try{id=d.id(x,i)}catch(e){id=d.k+i}const nid="it:"+d.k+":"+id;let lab="";try{lab=d.lab(x)}catch(e){lab=id}let href="#"+d.view;try{href=d.href(x)||href}catch(e){}
+    arr.forEach((x,i)=>{let id;try{id=d.id(x,i)}catch(e){id=d.k+i}const nid="it:"+d.k+":"+id;let lab;try{lab=d.lab(x)}catch(e){lab=id}let href="#"+d.view;try{href=d.href(x)||href}catch(e){}
       kgAdd(nid,lab,"item",{href,ds:d.k,dsn:d.n});kgLink(dn,nid,"contains");
       let srcs=[];try{srcs=(d.srcs(x)||[]).filter(s=>SOURCES[s])}catch(e){}srcs.forEach(s=>{kgAdd("src:"+s,SOURCES[s].t,"source",{href:SOURCES[s].u,ext:true});kgLink(nid,"src:"+s,"cites")});
       /* categorical links */
@@ -7680,7 +7680,7 @@ function renderSustain(){const host=$("#suRoles");if(!host)return;
   $("#suAlign").innerHTML=tbl("How the hub works with existing communities and networks",SU_ALIGN,["Partner","What we do together","Their role and ours"])+`<p class="muted">The hub supports networks' own programmes; it does not replace them. Networks keep ownership of their events and decide what to share.</p>`}
 /* ---- expressions of interest (private to the hub owner) ---- */
 const EOI={db:null,uid:null,mine:null};
-async function initEOI(){let db=null,user=null,uid=null;try{db=await claude.use("db");user=await claude.use("user");uid=user?await user.id():null}catch(e){}
+async function initEOI(){let db=null,user,uid=null;try{db=await claude.use("db");user=await claude.use("user");uid=user?await user.id():null}catch(e){}
   EOI.db=db&&uid?db:null;EOI.uid=uid;if(EOI.db){try{const d=await db.doc("eoi/"+uid).get();if(d.exists)EOI.mine=d.data()}catch(e){}}renderEOIState();window.__eoi={shared:!!EOI.db}}
 function renderEOIState(){const s=$("#eoiState");if(!s)return;s.innerHTML=EOI.mine?`${icon("check")} Thank you. Your expression of interest was saved on ${esc(EOI.mine.when||"")}. You can update or withdraw it at any time.`:EOI.db?"":`${icon("info")} Saving is only available when this hub is opened inside Claude. You can still copy your answers to send them to the hub owner.`;$("#eoiWithdraw").hidden=!EOI.mine;
   if(EOI.mine){$$("#eoiForm [name=role]").forEach(c=>c.checked=(EOI.mine.roles||[]).includes(c.value));$$("#eoiForm [name=month]").forEach(c=>c.checked=(EOI.mine.months||[]).includes(c.value));$$("#eoiForm [name=skill]").forEach(c=>c.checked=(EOI.mine.skills||[]).includes(c.value));["level","nation","networks","note"].forEach(k=>{const el=$("#eoi-"+k);if(el&&EOI.mine[k]!==undefined)el.value=EOI.mine[k]})}}
@@ -7695,7 +7695,7 @@ async function withdrawEOI(){if(!EOI.db||!EOI.mine)return;try{await EOI.db.doc("
 const IDEABOX={db:null,uid:null,all:[],mine:[],votes:{},myVotes:[],owner:false,unsub:null,unsubV:null};
 const IDEA_KINDS={idea:["Idea or suggestion","bulb"],wish:["Feature wish","star"],bug:["Bug or problem","flag"],correction:["Correction to content","edit"],a11y:["Accessibility barrier","eye"]};
 const IDEA_STATUS={new:"New",accepted:"Accepted",planned:"Planned",done:"Done",declined:"Declined"};
-async function initIdeas(){let db=null,user=null,uid=null;try{db=await claude.use("db");user=await claude.use("user");uid=user?await user.id():null;IDEABOX.owner=user?!!(await user.isOwner()):false}catch(e){}
+async function initIdeas(){let db=null,user,uid=null;try{db=await claude.use("db");user=await claude.use("user");uid=user?await user.id():null;IDEABOX.owner=user?!!(await user.isOwner()):false}catch(e){}
   if(!db||!uid){try{IDEABOX.mine=store.get("ideas",[])}catch(e){}IDEABOX.all=IDEABOX.mine.map(x=>({...x,by:"me"}));renderIdeaBox();window.__ideas={shared:false};return}
   IDEABOX.db=db;IDEABOX.uid=uid;
   IDEABOX.unsub=db.collection("ideas").onSnapshot(s=>{const all=[];s.docs.forEach(d=>{const x=d.data()||{};(Array.isArray(x.items)?x.items:[]).forEach(it=>{const n=normIdea(it);if(n)all.push({...n,by:d.id})})});IDEABOX.all=all;IDEABOX.mine=(all.filter(i=>i.by===uid));renderIdeaBox()},()=>{});
@@ -12687,7 +12687,7 @@ async function fbSend(){const out=document.getElementById("fbOut");if(fbPII()){o
   if(FBK.db){try{const d={answers:FBK.ans,when:new Date().toISOString().slice(0,10),v:1};await FBK.db.doc("feedback/"+FBK.uid).set(d);FBK.mine=d;out.textContent="Thank you. Your answers were sent; you can change them or take them back at any time.";toast("Sent");try{localStorage.removeItem("bhm-fb-draft")}catch(e){}}catch(e){out.textContent=e&&e.code==="invalid_argument"?"Your access to this hub does not include sending answers. Copy or download them instead.":"Could not send just now. Your answers are kept in this browser; try again later, or copy them."}return}
   window.open(issueURL("feedback","Black History Month 2026",fbText(),"",""),"_blank","noopener");out.textContent="GitHub opened in a new tab with your answers filled in. Check them, then submit."}
 async function fbWithdraw(){if(!FBK.db||!FBK.mine)return;try{await FBK.db.doc("feedback/"+FBK.uid).delete();FBK.mine=null;FBK.ans={};fbRender();toast("Your answers were taken back")}catch(e){toast("Could not take them back just now")}}
-async function fbInit(){fbLoad();fbRender();let db=null,user=null,uid=null;try{db=await claude.use("db");user=await claude.use("user");uid=user?await user.id():null;FBK.owner=user?!!(await user.isOwner()):false}catch(e){}
+async function fbInit(){fbLoad();fbRender();let db=null,user,uid=null;try{db=await claude.use("db");user=await claude.use("user");uid=user?await user.id():null;FBK.owner=user?!!(await user.isOwner()):false}catch(e){}
   FBK.db=db&&uid?db:null;FBK.uid=uid;if(FBK.db){try{const d=await db.doc("feedback/"+uid).get();if(d.exists){FBK.mine=d.data();if(!Object.keys(FBK.ans).length)FBK.ans={...(FBK.mine.answers||{})}}}catch(e){}}
   if(FBK.db&&FBK.owner){try{db.collection("feedback").onSnapshot(s=>{const rows=s.docs.map(d=>d.data()||{});fbOwnerSummary(rows)})}catch(e){}}fbRender()}
 /* For the hub's owner inside Claude: counts by answer, never individual answers, and nothing for groups under 10 */
