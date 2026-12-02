@@ -10,7 +10,7 @@ function kgBuild2(){ /* D-071: a failed build no longer leaves the graph half-bu
   VIEWS.forEach(([id,n])=>{kgAdd("page:"+id,n,"page",{href:"#"+id});kgLink("theme:hoc","page:"+id,"page of")});
   const cat=(id,l)=>kgAdd("cat:"+id,l,"category");
   DATASETS.forEach(d=>{let arr=[];try{arr=d.arr()}catch(e){}const dn=kgAdd("ds:"+d.k,d.n,"category",{href:"#"+d.view});kgLink("page:"+d.view,dn,"holds");
-    arr.forEach((x,i)=>{let id;try{id=d.id(x,i)}catch(e){id=d.k+i}const nid="it:"+d.k+":"+id;let lab="";try{lab=d.lab(x)}catch(e){lab=id}let href="#"+d.view;try{href=d.href(x)||href}catch(e){}
+    arr.forEach((x,i)=>{let id;try{id=d.id(x,i)}catch(e){id=d.k+i}const nid="it:"+d.k+":"+id;let lab;try{lab=d.lab(x)}catch(e){lab=id}let href="#"+d.view;try{href=d.href(x)||href}catch(e){}
       kgAdd(nid,lab,"item",{href,ds:d.k,dsn:d.n});kgLink(dn,nid,"contains");
       let srcs=[];try{srcs=(d.srcs(x)||[]).filter(s=>SOURCES[s])}catch(e){}srcs.forEach(s=>{kgAdd("src:"+s,SOURCES[s].t,"source",{href:SOURCES[s].u,ext:true});kgLink(nid,"src:"+s,"cites")});
       /* categorical links */
