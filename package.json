@@ -55,17 +55,17 @@
     "lint": "ruff check . && eslint . && node tests/lint_bundle.mjs dist/bhm-2026-hub.html site/index.html"
   },
   "devDependencies": {
-    "@eslint/js": "9.39.5",
+    "@eslint/js": "10.0.1",
     "@fontsource/atkinson-hyperlegible": "5.3.0",
     "@fontsource/bricolage-grotesque": "5.3.0",
     "@fontsource/ibm-plex-mono": "5.3.0",
     "@fontsource/noto-sans-ethiopic": "5.3.0",
     "@fontsource/noto-sans-tifinagh": "5.3.0",
     "@fontsource/source-serif-4": "5.3.1",
-    "axe-core": "4.14.0",
-    "eslint": "9.39.5",
-    "globals": "16.5.0",
+    "axe-core": "4.14.1",
+    "eslint": "10.16.0",
+    "globals": "17.14.0",
     "pdf-lib": "1.17.1",
-    "playwright": "1.64.1"
+    "playwright": "1.65.1"
   }
 }
