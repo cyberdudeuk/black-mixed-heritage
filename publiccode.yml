@@ -1,0 +1,35 @@
+# publiccode.yml: machine-readable description for public sector software catalogues.
+# Standard: https://yml.publiccode.tools  Drafted from the launchpad card and CITATION.cff, following the
+# dq-commons pattern. legal.license restates the repository's own licence files; it changes no licence.
+# No email address is given: contact is by the contact form only.
+publiccodeYmlVersion: '0'
+name: Black History and Heritage Hub
+url: https://github.com/cyberdudeuk/black-mixed-heritage
+landingURL: https://cyberdudeuk.github.io/black-mixed-heritage/
+softwareVersion: 3.0.0
+releaseDate: '2026-11-01'
+platforms:
+- web
+categories:
+- knowledge-management
+developmentStatus: development
+softwareType: standalone/web
+description:
+  en:
+    shortDescription: A year-round hub celebrating Black and Black-Mixed history, heritage and cultures, Africa and the African
+      diaspora.
+    longDescription: 'A year-round hub celebrating Black and Black-Mixed history, heritage and cultures, Africa and the African
+      diaspora. Launched as the BHM 2026 Hub for Black History Month 2026 in the UK; every figure links to its source. It
+      is for: Colleagues across the public sector and the wider community. Status, as the project states it: Personal project,
+      unofficial (name provisional).'
+    documentation: https://cyberdudeuk.github.io/black-mixed-heritage/
+legal:
+  license: MIT AND CC-BY-4.0
+maintenance:
+  type: community
+  contacts:
+  - name: Black History and Heritage Hub maintainers (contact form only)
+localisation:
+  localisationReady: false
+  availableLanguages:
+  - en
