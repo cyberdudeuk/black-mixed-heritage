@@ -1,10 +1,11 @@
 # Opens an issue labelled "deadline" four weeks and one week before each award or nomination deadline published in
 # data/bhm2026-deadlines.json, so maintainers and volunteers can prompt nominations. One issue per deadline and stage;
-# reruns never duplicate. Readers get the same deadlines, with reminders, in the hub's calendar file.
+# reruns never duplicate. Runs daily: a weekly run gave one day's notice when a deadline fell on a Tuesday (D-REM-01,
+# King's Award for Voluntary Service, 1 December 2026: the "one week" issue opened on 30 November). Readers get the same deadlines, with reminders, in the hub's calendar file.
 name: Nomination deadline reminders
 on:
   schedule:
-    - cron: "23 7 * * 1"
+    - cron: "23 7 * * *"
   workflow_dispatch:
 permissions:
   contents: read
