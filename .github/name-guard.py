@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Privacy guard: fail if the owner's legal name appears in any tracked file.
+"""Privacy guard: fail if the owner's legal name appears in any file of the repository.
 
 The name is stored only as SHA-256 hashes of normalised words, so this file does not publish it.
 Lines containing 'data controller' are allowed (UK GDPR privacy notices must name the controller).
 Run: python3 .github/name-guard.py   (exit 1 lists file:line for each hit)
 """
 import hashlib
+import itertools
+import os
 import re
-import subprocess
 import sys
 
 # sha256 of the lower-cased first name, and of "first last" / "last first" word pairs
@@ -25,28 +26,38 @@ def hits(line):
     for w in words:
         if h(w) in SINGLE:
             return True
-    for a, b in zip(words, words[1:]):
+    for a, b in itertools.pairwise(words):
         if h(f'{a} {b}') in PAIRS:
             return True
     return False
 
 
+SKIP_DIRS = {'.git', 'node_modules', '.venv', 'venv', '__pycache__'}
+
+
+def files():
+    for root, dirs, names in os.walk('.'):
+        dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+        for name in names:
+            yield os.path.join(root, name)[2:]
+
+
 def main():
-    files = subprocess.run(['git', 'ls-files', '-z'], capture_output=True, check=True).stdout.split(b'\0')
     bad = []
-    for f in filter(None, files):
+    for f in sorted(files()):
         try:
-            text = open(f, 'rb').read()
-            if b'\0' in text[:4096]:
+            with open(f, 'rb') as fh:
+                raw = fh.read()
+            if b'\0' in raw[:4096]:
                 continue
-            text = text.decode('utf-8')
+            text = raw.decode('utf-8')
         except (OSError, UnicodeDecodeError):
             continue
         for n, line in enumerate(text.splitlines(), 1):
             if 'data controller' in line.lower():
                 continue
             if hits(line):
-                bad.append(f'{f.decode()}:{n}')
+                bad.append(f'{f}:{n}')
     if bad:
         print("Privacy guard: the owner's legal name appears in these places. Use the handle instead.")
         print('\n'.join(bad[:200]))
