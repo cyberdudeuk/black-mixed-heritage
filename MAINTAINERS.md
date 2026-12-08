@@ -1,6 +1,6 @@
 # Maintainers
 
-The Black Mixed Heritage hub is a personal project. It has **one maintainer by design**: Emanuel Silva ([@cyberdudeuk](https://github.com/cyberdudeuk)), who also owns it. There is no second human maintainer to appoint, and none is being sought.
+The Black Mixed Heritage hub is a personal project. It has **one maintainer by design**: cyberdudeuk ([@cyberdudeuk](https://github.com/cyberdudeuk)), who also owns it. There is no second human maintainer to appoint, and none is being sought.
 
 ## How it is kept up
 
