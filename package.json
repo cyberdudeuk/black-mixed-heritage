@@ -56,16 +56,16 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "@fontsource/atkinson-hyperlegible": "5.3.0",
-    "@fontsource/bricolage-grotesque": "5.3.0",
-    "@fontsource/ibm-plex-mono": "5.3.0",
-    "@fontsource/noto-sans-ethiopic": "5.3.0",
-    "@fontsource/noto-sans-tifinagh": "5.3.0",
-    "@fontsource/source-serif-4": "5.3.1",
+    "@fontsource/atkinson-hyperlegible": "6.0.0",
+    "@fontsource/bricolage-grotesque": "6.0.2",
+    "@fontsource/ibm-plex-mono": "6.0.1",
+    "@fontsource/noto-sans-ethiopic": "6.0.0",
+    "@fontsource/noto-sans-tifinagh": "6.0.0",
+    "@fontsource/source-serif-4": "6.0.2",
     "axe-core": "4.14.1",
-    "eslint": "10.16.0",
-    "globals": "17.14.0",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
     "pdf-lib": "1.17.1",
-    "playwright": "1.65.1"
+    "playwright": "1.66.1"
   }
 }
